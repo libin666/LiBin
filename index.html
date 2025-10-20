@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>李斌 - 个人网站</title>
+    <!-- 引入实训常用图标库（稳定版本） -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css">
+    <style>
+        /* 全局样式重置（适配实训多设备显示） */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", sans-serif; /* 国内实训常用字体 */
+        }
+        body {
+            color: #333;
+            line-height: 1.5;
+            background-color: #f8f9fa;
+        }
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* 导航栏样式（实训基础交互模块） */
+        .nav {
+            background-color: #fff;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .nav-wrap {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .nav-logo {
+            font-size: 22px;
+            font-weight: bold;
+            color: #2C5282;
+        }
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+        .nav-menu a {
+            text-decoration: none;
+            color: #333;
+            font-size: 16px;
+            transition: color 0.3s;
+        }
+        .nav-menu a:hover {
+            color: #2C5282;
+        }
+        /* 移动端汉堡菜单（实训适配要求） */
+        .hamburger {
+            display: none;
+            font-size: 22px;
+            color: #2C5282;
+            cursor: pointer;
+        }
+
+        /* 首页Banner（实训视觉重点） */
+        .home {
+            padding: 60px 0;
+            text-align: center;
+            background-color: #fff;
+        }
+        .home h1 {
+            font-size: 36px;
+            color: #2C5282;
+            margin-bottom: 15px;
+        }
+        .home p {
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 30px;
+        }
+        .home-btn {
+            display: inline-block;
+            padding: 10px 25px;
+            background-color: #2C5282;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+        .home-btn:hover {
+            background-color: #1A365D;
+        }
+
+        /* 通用模块标题（实训统一风格） */
+        .section-title {
+            font-size: 28px;
+            color: #2C5282;
+            text-align: center;
+            margin: 40px 0 30px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #eee;
+        }
+
+        /* 个人简介（实训信息展示模块） */
+        .about {
+            padding: 30px 0;
+            background-color: #f8f9fa;
+        }
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 16px;
+            color: #666;
+            line-height: 1.8;
+        }
+
+        /* 技能展示（实训能力呈现模块） */
+        .skills {
+            padding: 30px 0;
+            background-color: #fff;
+        }
+        .skills-wrap {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+        }
+        .skill-card {
+            width: 280px;
+            padding: 25px;
+            background-color: #f8f9fa;
+            border-radius: 4px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        .skill-card h3 {
+            font-size: 18px;
+            color: #2C5282;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        .skill-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        .skill-level {
+            color: #2C5282;
+            font-weight: 500;
+        }
+
+        /* 实训经历（实训核心模块） */
+        .training {
+            padding: 30px 0;
+            background-color: #f8f9fa;
+        }
+        .training-wrap {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .training-item {
+            padding: 20px;
+            background-color: #fff;
+            margin-bottom: 20px;
+            border-radius: 4px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        .training-item h3 {
+            font-size: 18px;
+            color: #2C5282;
+            margin-bottom: 5px;
+        }
+        .training-time {
+            color: #999;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+        .training-desc {
+            color: #666;
+            font-size: 16px;
+        }
+
+        /* 联系方式（实训功能测试模块） */
+        .contact {
+            padding: 30px 0;
+            background-color: #fff;
+        }
+        .contact-wrap {
+            max-width: 600px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 16px;
+        }
+        .contact-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #f0f5ff;
+            color: #2C5282;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+        .contact-link {
+            text-decoration: none;
+            color: #333;
+            transition: color 0.3s;
+        }
+        .contact-link:hover {
+            color: #2C5282;
+        }
+
+        /* 页脚（实训完整页面要求） */
+        .footer {
+            padding: 20px 0;
+            background-color: #2C5282;
+            color: #fff;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        /* 回到顶部按钮（实训必加交互） */
+        .back-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background-color: #2C5282;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            cursor: pointer;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+        }
+        .back-top.show {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        /* 移动端适配（实训响应式要求） */
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 60px;
+                left: 0;
+                width: 100%;
+                background-color: #fff;
+                padding: 20px;
+                box-shadow: 0 5px 5px rgba(0,0,0,0.1);
+            }
+            .nav-menu.show {
+                display: flex;
+            }
+            .hamburger {
+                display: block;
+            }
+            .home h1 {
+                font-size: 28px;
+            }
+            .section-title {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="nav">
+        <div class="container nav-wrap">
+            <div class="nav-logo">李斌</div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#home">首页</a></li>
+                <li><a href="#about">个人简介</a></li>
+                <li><a href="#skills">技能展示</a></li>
+                <li><a href="#training">实训经历</a></li>
+                <li><a href="#contact">联系方式</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <i class="fa fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 首页Banner -->
+    <section class="home" id="home">
+        <div class="container">
+            <h1>李斌 - 个人信息展示</h1>
+            <p>计算机相关专业学生 | 专注前端基础与AI工具应用</p>
+            <a href="#contact" class="home-btn">联系我</a>
+        </div>
+    </section>
+
+    <!-- 个人简介 -->
+    <section class="about" id="about">
+        <div class="container">
+            <h2 class="section-title">个人简介</h2>
+            <div class="about-content">
+                <p>您好！我是李斌，目前就读于XX院校计算机相关专业，主要学习方向为前端开发基础与AI工具应用。在校期间积极参与各类课程实训，具备HTML、CSS等基础网页开发能力，熟悉科大讯飞星火、ChatGPT等AI工具在实训中的应用，能够通过AI辅助完成网站初步开发，并进行手动优化调整。</p>
+                <p>我注重理论与实践结合，在实训过程中善于记录问题与解决方案，不断提升自身的技术应用能力，期望通过持续学习，掌握更多前端开发技能，为后续职业发展奠定基础。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 技能展示 -->
+    <section class="skills" id="skills">
+        <div class="container">
+            <h2 class="section-title">技能展示</h2>
+            <div class="skills-wrap">
+                <div class="skill-card">
+                    <h3>专业技能</h3>
+                    <div class="skill-item">
+                        <span>HTML5基础</span>
+                        <span class="skill-level">熟练</span>
+                    </div>
+                    <div class="skill-item">
+                        <span>CSS3布局</span>
+                        <span class="skill-level">熟练</span>
+                    </div>
+                    <div class="skill-item">
+                        <span>原生JavaScript</span>
+                        <span class="skill-level">入门</span>
+                    </div>
+                </div>
+                <div class="skill-card">
+                    <h3>AI工具应用</h3>
+                    <div class="skill-item">
+                        <span>科大讯飞星火</span>
+                        <span class="skill-level">熟练</span>
+                    </div>
+                    <div class="skill-item">
+                        <span>ChatGPT</span>
+                        <span class="skill-level">熟练</span>
+                    </div>
+                    <div class="skill-item">
+                        <span>AI代码优化</span>
+                        <span class="skill-level">入门</span>
+                    </div>
+                </div>
+                <div class="skill-card">
+                    <h3>办公技能</h3>
+                    <div class="skill-item">
+                        <span>Microsoft Office</span>
+                        <span class="skill-level">熟练</span>
+                    </div>
+                    <div class="skill-item">
+                        <span>实训文档撰写</span>
+                        <span class="skill-level">熟练</span>
+                    </div>
+                    <div class="skill-item">
+                        <span>VS Code使用</span>
+                        <span class="skill-level">熟练</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 实训经历 -->
+    <section class="training" id="training">
+        <div class="container">
+            <h2 class="section-title">实训经历</h2>
+            <div class="training-wrap">
+                <div class="training-item">
+                    <h3>实训10 - 静态网页制作</h3>
+                    <div class="training-time">2022年11月 - 2023年5月</div>
+                    <div class="training-desc">独立完成“个人博客首页”静态网页开发，使用HTML5语义化标签构建结构，CSS3 Flex布局实现响应式设计，完成导航栏、Banner、文章列表等模块，代码通过率95%，页面加载速度≤3秒。</div>
+                </div>
+                <div class="training-item">
+                    <h3>实训9 - AI工具辅助开发</h3>
+                    <div class="training-time">2023年6月 - 2023年12月</div>
+                    <div class="training-desc">使用ChatGPT生成简单计算器网页代码，手动优化界面样式与交互逻辑，解决按钮点击延迟问题；对比科大讯飞星火与ChatGPT的生成效果，完成实训报告，分析两款工具的适配场景差异。</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 联系方式 -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2 class="section-title">联系方式</h2>
+            <div class="contact-wrap">
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fa fa-phone"></i>
+                    </div>
+                    <a href="tel:19139061980" class="contact-link">19139061980</a>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">
+                        <i class="fa fa-envelope"></i>
+                    </div>
+                    <a href="mailto:lb1913906@126.com" class="contact-link">lb1913906@126.com</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <p>© 202X 李斌个人网站 | 实训项目作品</p>
+        </div>
+    </footer>
+
+    <!-- 回到顶部按钮 -->
+    <div class="back-top" id="backTop">
+        <i class="fa fa-arrow-up"></i>
+    </div>
+
+    <!-- 交互JavaScript（实训核心逻辑） -->
+    <script>
+        // 1. 移动端汉堡菜单切换（实训响应式交互）
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('navMenu');
+        hamburger.addEventListener('click', () => {
+            navMenu.classList.toggle('show');
+        });
+
+        // 2. 导航栏点击跳转（平滑滚动，实训优化点）
+        const navLinks = document.querySelectorAll('.nav-menu a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                // 移动端点击后关闭菜单
+                if (navMenu.classList.contains('show')) {
+                    navMenu.classList.remove('show');
+                }
+                // 平滑滚动到对应区域
+                const targetId = e.target.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                window.scrollTo({
+                    top: targetElement.offsetTop - 70, // 避开导航栏遮挡
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // 3. 回到顶部按钮（实训必加功能）
+        const backTop = document.getElementById('backTop');
+        window.addEventListener('scroll', () => {
+            // 滚动超过500px显示按钮
+            if (window.scrollY > 500) {
+                backTop.classList.add('show');
+            } else {
+                backTop.classList.remove('show');
+            }
+        });
+        backTop.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+    </script>
+</body>
+</html>
